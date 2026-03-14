@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CollabSphere</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:#eef1f7;
+}
+
+/* HEADER */
+header{
+background:linear-gradient(90deg,#0f2027,#203a43,#2c5364);
+color:white;
+padding:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.logo{
+font-size:26px;
+font-weight:600;
+}
+.tagline{
+font-size:14px;
+opacity:0.8;
+}
+
+/* LAYOUT */
+.container{
+display:flex;
+height:90vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:220px;
+background:#1e2a38;
+color:white;
+padding:20px;
+}
+.sidebar h3{
+margin-top:0;
+font-weight:500;
+}
+.menu{
+list-style:none;
+padding:0;
+}
+.menu li{
+padding:12px;
+margin:8px 0;
+background:#2f3e52;
+border-radius:6px;
+cursor:pointer;
+transition:.3s;
+}
+.menu li:hover{
+background:#4c6ef5;
+}
+
+/* MAIN */
+.main{
+flex:1;
+padding:25px;
+overflow-y:auto;
+}
+
+/* CARD */
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* TASK BOARD */
+.task{
+display:flex;
+justify-content:space-between;
+padding:10px;
+border-bottom:1px solid #eee;
+}
+
+/* CHAT */
+.chatbox{
+height:180px;
+border:1px solid #ddd;
+padding:10px;
+overflow-y:auto;
+border-radius:8px;
+background:#fafafa;
+margin-bottom:10px;
+}
+
+input{
+padding:10px;
+width:75%;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px 16px;
+background:#4c6ef5;
+border:none;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#3b5bdb;
+}
+
+/* KANBAN */
+.kanban{
+display:flex;
+gap:15px;
+}
+.column{
+flex:1;
+background:#f1f3f8;
+padding:10px;
+border-radius:10px;
+}
+.column h4{
+text-align:center;
+}
+.ticket{
+background:white;
+padding:8px;
+margin:8px 0;
+border-radius:6px;
+box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>
+<div class="logo">CollabSphere</div>
+<div class="tagline">Connect • Collaborate • Complete</div>
+</div>
+<div>Welcome, User</div>
+</header>
+
+<div class="container">
+
+<div class="sidebar">
+<h3>Workspace</h3>
+<ul class="menu">
+<li>Dashboard</li>
+<li>Team Chat</li>
+<li>Projects</li>
+<li>Knowledge Base</li>
+<li>Meetings</li>
+<li>Settings</li>
+</ul>
+</div>
+
+<div class="main">
+
+<div class="card">
+<h3>📊 My Tasks</h3>
+<div class="task"><span>Design UI Screens</span><span>18 Mar</span></div>
+<div class="task"><span>Prepare Hackathon PPT</span><span>20 Mar</span></div>
+<div class="task"><span>Client Meeting</span><span>4 PM</span></div>
+</div>
+
+<div class="card">
+<h3>💬 Team Chat</h3>
+<div class="chatbox" id="chat">
+<p><b>Asha:</b> Update dashboard design.</p>
+<p><b>Rahul:</b> Kanban board completed.</p>
+</div>
+<input type="text" id="msg" placeholder="Type message">
+<button onclick="sendMsg()">Send</button>
+</div>
+
+<div class="card">
+<h3>📌 Project Board</h3>
+<div class="kanban">
+<div class="column">
+<h4>To Do</h4>
+<div class="ticket">Login Page</div>
+<div class="ticket">Database Setup</div>
+</div>
+
+<div class="column">
+<h4>In Progress</h4>
+<div class="ticket">UI Dashboard</div>
+</div>
+
+<div class="column">
+<h4>Completed</h4>
+<div class="ticket">Project Idea Finalized</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>📚 Knowledge Base</h3>
+<p>• Collaboration Guidelines</p>
+<p>• Project Documentation</p>
+<p>• Team SOP Manual</p>
+</div>
+
+</div>
+</div>
+
+<script>
+function sendMsg(){
+var msg=document.getElementById("msg").value;
+if(msg!=""){
+var chat=document.getElementById("chat");
+chat.innerHTML += "<p><b>You:</b> "+msg+"</p>";
+document.getElementById("msg").value="";
+chat.scrollTop=chat.scrollHeight;
+}
+}
+</script>
+
+</body>
+</html>
